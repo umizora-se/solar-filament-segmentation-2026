@@ -36,7 +36,7 @@ python3 src/prepare_data.py   # writes data/magfilo_singleclass.json and data/fo
 
 ## 3. Training: 5 folds × 2 seeds (about 8 h per run)
 
-Seed 1 uses `configs/maskdino_filament_r50_full2048.yaml` for fold 0 and `configs/_s3_f{k}.yaml` for folds 1–4. Seed 2 uses `configs/_seed2_f{k}.yaml`. The configs differ only in the fold. `SEED=-1` gives a different random seed for each run.
+Seed 1 uses `configs/maskdino_filament_r50_full2048.yaml` for fold 0 and `configs/_s3_f{k}.yaml` for folds 1–4. Seed 2 uses `configs/_seed2_f{k}.yaml`. Within each seed, the configs differ only in the fold. The seed-1 configs keep `SEED: -1` (a new random seed for each run, so these runs cannot be repeated exactly). The seed-2 configs set `SEED: 20261105` and `CUDA_MEM_FRACTION: 0.78` (0.85 for seed 1).
 
 ```bash
 for k in 0 1 2 3 4; do

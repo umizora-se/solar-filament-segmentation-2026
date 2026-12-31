@@ -5,3 +5,5 @@ datasets/
 external/
 release/run/
 release/weights/*.pth
+data/magfilo_singleclass.json
+data/stats.json
